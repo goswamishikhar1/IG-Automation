@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: instaflow-v2
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && python main.py
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: WEBHOOK_VERIFY_TOKEN
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.11.0
+    disk:
+      name: instaflow-data
+      mountPath: /opt/render/project/src/backend
+      sizeGB: 1
